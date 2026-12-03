@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <meta
+    name="description"
+    content="Build your Japan trip itinerary and calculate Yen expenses with JapanTrip Explorer."
+  >
+  <meta name="author" content="Riku Nakamura">
+  <title>Budget &amp; Trip Planner | JapanTrip Explorer</title>
+
+  <link
+    rel="icon"
+    type="image/x-icon"
+    href="images/favicon.ico"
+  >
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.svg"
+  >
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="japantrip.css">
+  <script defer src="data.js"></script>
+  <script defer src="planner.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img
+          src="images/logo.svg"
+          alt="JapanTrip Explorer torii gate logo"
+          class="brand-logo"
+          width="48"
+          height="48"
+        >
+        <span class="brand-name">JapanTrip Explorer</span>
+      </a>
+
+      <button
+        id="menu-btn"
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="bar1" aria-hidden="true"></span>
+        <span class="bar2" aria-hidden="true"></span>
+        <span class="bar3" aria-hidden="true"></span>
+      </button>
+
+      <nav
+        id="primary-nav"
+        class="primary-nav"
+        aria-label="Primary Navigation"
+      >
+        <ul>
+          <li>
+            <a href="index.html">Home (Explore)</a>
+          </li>
+          <li>
+            <a href="planner.html" aria-current="page">
+              Budget Planner
+            </a>
+          </li>
+          <li>
+            <a href="app-plan.html">App Plan</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="planner-main">
+    <section class="planner-intro">
+      <h1>Trip &amp; Budget Planner</h1>
+      <p>
+        Choose destinations, assign each stop to a travel day, and set your
+        target budget in Japanese Yen (¥). Your total cost updates
+        automatically as you customize your itinerary.
+      </p>
+    </section>
+
+    <div class="planner-layout">
+      <!-- Left Column: Add Stop Form & Budget Analytics -->
+      <div class="planner-sidebar">
+        <section class="panel" aria-labelledby="add-stop-heading">
+          <h2 id="add-stop-heading">Add Stop &amp; Set Budget</h2>
+
+          <form
+            id="planner-form"
+            class="planner-form"
+            novalidate
+          >
+            <div class="control-group">
+              <label for="dest-select">Destination</label>
+              <select
+                id="dest-select"
+                name="destination"
+                required
+              >
+                <option value="">-- Select a destination --</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="control-group">
+                <label for="day-input">Trip Day (1–14)</label>
+                <input
+                  type="number"
+                  id="day-input"
+                  name="day"
+                  min="1"
+                  max="14"
+                  value="1"
+                  required
+                >
+              </div>
+
+              <div class="control-group">
+                <label for="budget-input">Budget Limit (¥)</label>
+                <input
+                  type="number"
+                  id="budget-input"
+                  name="budget"
+                  min="1000"
+                  step="500"
+                  value="20000"
+                  required
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">
+              + Add Stop to Itinerary
+            </button>
+
+            <p
+              id="form-error"
+              class="form-error"
+              aria-live="polite"
+            ></p>
+          </form>
+        </section>
+
+        <section
+          id="budget-summary"
+          class="panel summary-panel"
+          aria-labelledby="budget-heading"
+          aria-live="polite"
+        >
+          <h2 id="budget-heading">Budget Analytics</h2>
+          <dl class="summary-stats">
+            <div class="stat-row">
+              <dt>Planned Stops</dt>
+              <dd id="stop-count">0</dd>
+            </div>
+            <div class="stat-row">
+              <dt>Estimated Total</dt>
+              <dd id="total-cost">¥0</dd>
+            </div>
+            <div class="stat-row">
+              <dt>Budget Limit</dt>
+              <dd id="budget-display">¥20,000</dd>
+            </div>
+          </dl>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Budget usage percentage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="budget-progress-bar"
+          >
+            <div
+              id="budget-progress-fill"
+              class="progress-fill"
+            ></div>
+          </div>
+
+          <p id="budget-status" class="budget-status status-ok">
+            Within Budget
+          </p>
+        </section>
+      </div>
+
+      <!-- Right Column: Custom Itinerary List -->
+      <section
+        class="panel itinerary-panel"
+        aria-labelledby="itinerary-heading"
+      >
+        <div class="itinerary-header">
+          <h2 id="itinerary-heading">Your Custom Itinerary</h2>
+          <button
+            id="clear-btn"
+            type="button"
+            class="btn-outline"
+          >
+            Reset Sample Plan
+          </button>
+        </div>
+
+        <div
+          id="itinerary-list"
+          class="itinerary-list"
+          aria-live="polite"
+        >
+          <!-- Itinerary stops rendered dynamically via planner.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        &copy; 2026 Riku Nakamura | JapanTrip Explorer | WDD 131 Final Project
+      </p>
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Explore</a></li>
+          <li><a href="planner.html">Budget Planner</a></li>
+          <li><a href="app-plan.html">App Plan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

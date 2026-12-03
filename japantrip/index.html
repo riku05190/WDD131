@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <meta
+    name="description"
+    content="Explore Japan destinations by region, category, and budget with JapanTrip Explorer."
+  >
+  <meta name="author" content="Riku Nakamura">
+  <title>JapanTrip Explorer | Discover Japan Destinations</title>
+
+  <link
+    rel="icon"
+    type="image/x-icon"
+    href="images/favicon.ico"
+  >
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.svg"
+  >
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="japantrip.css">
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img
+          src="images/logo.svg"
+          alt="JapanTrip Explorer torii gate logo"
+          class="brand-logo"
+          width="48"
+          height="48"
+        >
+        <span class="brand-name">JapanTrip Explorer</span>
+      </a>
+
+      <button
+        id="menu-btn"
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="bar1" aria-hidden="true"></span>
+        <span class="bar2" aria-hidden="true"></span>
+        <span class="bar3" aria-hidden="true"></span>
+      </button>
+
+      <nav
+        id="primary-nav"
+        class="primary-nav"
+        aria-label="Primary Navigation"
+      >
+        <ul>
+          <li>
+            <a href="index.html" aria-current="page">
+              Home (Explore)
+            </a>
+          </li>
+          <li>
+            <a href="planner.html">Budget Planner</a>
+          </li>
+          <li>
+            <a href="app-plan.html">App Plan</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-label="Introduction">
+      <img
+        src="images/hero-japan.webp"
+        alt="Mount Fuji at sunrise framed by cherry blossoms and Chureito Pagoda"
+        class="hero-image"
+        width="1000"
+        height="400"
+        fetchpriority="high"
+      >
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <h1>Explore Iconic Destinations Across Japan</h1>
+          <p>
+            Search curated spots by region, category, or keyword. Inspect
+            local travel tips and add your favorite stops directly to your
+            custom Yen budget planner.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta" href="planner.html">
+              Open Budget Planner
+            </a>
+            <button
+              id="surprise-btn"
+              class="hero-btn-secondary"
+              type="button"
+            >
+              Surprise Destination
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="controls-section"
+      aria-label="Filter and sort destinations"
+    >
+      <form
+        id="filter-form"
+        class="filter-form"
+        role="search"
+      >
+        <div class="control-group search-group">
+          <label for="search-input">Search Keyword</label>
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="e.g., Kyoto, shrine, ramen..."
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="region-select">Region</label>
+          <select id="region-select" name="region">
+            <option value="all">All Regions</option>
+            <option value="Kanto">Kanto</option>
+            <option value="Kansai">Kansai</option>
+            <option value="Chubu">Chubu</option>
+            <option value="Hokkaido">Hokkaido</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="category-select">Category</label>
+          <select id="category-select" name="category">
+            <option value="all">All Categories</option>
+            <option value="Culture">Culture</option>
+            <option value="Nature">Nature</option>
+            <option value="Food">Food</option>
+            <option value="City">City</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select" name="sort">
+            <option value="name">Name (A–Z)</option>
+            <option value="rating-desc">Rating (High to Low)</option>
+            <option value="cost-asc">Cost (Low to High)</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="results-bar">
+        <p
+          id="result-count"
+          class="result-count"
+          aria-live="polite"
+        >
+          Showing destinations...
+        </p>
+        <p
+          id="trip-toast"
+          class="trip-toast"
+          aria-live="polite"
+        ></p>
+      </div>
+    </section>
+
+    <section
+      class="destinations-section"
+      aria-label="Japan destinations list"
+    >
+      <div id="destination-grid" class="destination-grid">
+        <!-- Destination cards rendered dynamically via main.js -->
+      </div>
+    </section>
+  </main>
+
+  <dialog
+    id="detail-dialog"
+    class="detail-dialog"
+    aria-label="Destination details"
+  >
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        &copy; 2026 Riku Nakamura | JapanTrip Explorer | WDD 131 Final Project
+      </p>
+      <nav aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Explore</a></li>
+          <li><a href="planner.html">Budget Planner</a></li>
+          <li><a href="app-plan.html">App Plan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
